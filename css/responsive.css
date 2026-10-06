@@ -1,0 +1,255 @@
+/* =====================================================================
+   QUEST responsive rules. Targets: 320, 375, 768, 1024, 1440 px.
+   ===================================================================== */
+
+@media (min-width: 1600px) {
+  :root {
+    --container: 1320px;
+  }
+}
+
+/* Laptop / small desktop */
+@media (max-width: 1080px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .filters .field--search {
+    grid-column: 1 / -1;
+  }
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .feature-grid > .game-card:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    flex-direction: row;
+  }
+  .feature-grid > .game-card:first-child .game-card__media {
+    flex: 1.2;
+    aspect-ratio: 3 / 2;
+  }
+  .feature-grid > .game-card:first-child .game-card__body {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* Tablet and below: collapse the navbar */
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-grid;
+  }
+  .nav-links {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 12px var(--gutter) 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .nav-links.is-open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 12px 14px;
+    border-radius: var(--radius);
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    max-width: 14ch;
+  }
+  .portal {
+    width: min(64%, 260px);
+    margin-inline: 0;
+  }
+  .portal-caption {
+    text-align: left;
+    min-height: 0;
+  }
+
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'info'
+      'why'
+      'side'
+      'details'
+      'reviews';
+    grid-template-rows: auto;
+    margin-top: -56px;
+  }
+  .side-stack {
+    position: static;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .auth-wrap {
+    grid-template-columns: 1fr;
+  }
+  .auth-art {
+    display: none;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .rec-card {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+/* Large phones */
+@media (max-width: 640px) {
+  :root {
+    --header-h: 60px;
+  }
+  .brand-mark {
+    width: 32px;
+  }
+  .brand-word {
+    height: 14px;
+  }
+  .nav-inner {
+    gap: 8px;
+  }
+  .user-chip span:last-child {
+    display: none;
+  }
+  .user-chip {
+    padding: 4px;
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .game-card__body {
+    padding: 10px 12px 12px;
+  }
+  .game-card__title {
+    font-size: 0.95rem;
+  }
+  .game-card__platforms {
+    display: none;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .feature-grid > .game-card:first-child {
+    flex-direction: column;
+  }
+  .feature-grid > .game-card:first-child .game-card__media {
+    flex: none;
+    min-height: 0;
+  }
+  .rail {
+    grid-auto-columns: minmax(220px, 76vw);
+    gap: 14px;
+  }
+  .rec-card {
+    grid-template-columns: 1fr;
+  }
+  .rec-card__media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .breakdown-row {
+    grid-template-columns: 90px 1fr 56px;
+  }
+  .prompt-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .prompt-foot .btn {
+    width: 100%;
+  }
+  .prompt-count {
+    display: none;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .status-group .btn {
+    font-size: 0.75rem;
+    padding-inline: 4px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat strong {
+    font-size: 1.6rem;
+  }
+  .toast-region {
+    bottom: 12px;
+  }
+}
+
+/* Small phones (320 / 375) */
+@media (max-width: 420px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stat {
+    padding: 14px;
+  }
+  .btn-lg {
+    padding-inline: 20px;
+  }
+  .fact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rec-card__head {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .match-score {
+    text-align: left;
+  }
+  .empty .btn + .btn {
+    margin: 8px 0 0;
+  }
+}
+
+@media (max-width: 340px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .brand-word {
+    display: none;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "quest-game-discovery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quest - Personalised Video Game Discovery & Library Platform",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:full": "npx vercel dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/selftest.mjs",
+    "check": "node scripts/check-syntax.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "2.27.0",
+    "@supabase/supabase-js": "2.117.2"
+  },
+  "devDependencies": {
+    "vite": "8.3.2"
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore games | QUEST</title>
+    <meta name="description" content="Search and filter thousands of video games by genre, platform, rating and playtime." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="Explore games | QUEST" />
+    <meta property="og:description" content="Search and filter thousands of video games by genre, platform, rating and playtime." />
+    <meta property="og:image" content="/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+    <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>Explore games</h1>
+        <p>Search the full catalogue, then narrow it down by genre, platform, rating and length.</p>
+      </div>
+    </div>
+      <div class="container section">
+        <form class="filters" id="filters" role="search" aria-label="Filter games">
+          <div class="field field--search">
+            <label for="f-search">Search</label>
+            <input class="input" id="f-search" name="search" type="search" placeholder="Search for a game" maxlength="100" autocomplete="off" />
+          </div>
+          <div class="field"><label for="f-genre">Genre</label><select class="select" id="f-genre" name="genre"></select></div>
+          <div class="field"><label for="f-platform">Platform</label><select class="select" id="f-platform" name="platform"></select></div>
+          <div class="field"><label for="f-rating">Rating</label><select class="select" id="f-rating" name="rating"></select></div>
+          <div class="field"><label for="f-playtime">Playtime</label><select class="select" id="f-playtime" name="playtime"></select></div>
+          <div class="field"><label for="f-ordering">Sort by</label><select class="select" id="f-ordering" name="ordering"></select></div>
+        </form>
+        <div class="results-bar">
+          <p id="results-bar" role="status" style="margin:0"></p>
+          <button type="reset" form="filters" class="btn btn-ghost btn-sm">Clear filters</button>
+        </div>
+        <div class="grid" id="results-grid" aria-live="polite"></div>
+        <div class="load-more" id="load-more"></div>
+      </div>
+    </main>
+    <footer class="site-footer" id="site-footer"></footer>
+    <noscript><p style="padding:24px;text-align:center">QUEST needs JavaScript to load games. Please turn it on and reload.</p></noscript>
+    <script type="module" src="/js/explore.js"></script>
+  </body>
+</html>

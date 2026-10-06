@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QUEST | Find Your Next Adventure</title>
+    <meta name="description" content="QUEST is a game discovery platform. Describe what you feel like playing and find real games that fit, then build your library and wishlist." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="QUEST | Find Your Next Adventure" />
+    <meta property="og:description" content="QUEST is a game discovery platform. Describe what you feel like playing and find real games that fit, then build your library and wishlist." />
+    <meta property="og:image" content="/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div>
+            <h1 id="hero-title" class="reveal">Find Your Next Adventure</h1>
+            <p class="hero-lead reveal reveal-2">QUEST helps you discover games based on what you actually feel like playing. Describe the mood, the length or the genre, and we match it against real games.</p>
+            <form class="prompt reveal reveal-3" id="rec-form" novalidate>
+              <label class="visually-hidden" for="rec-input">What do you feel like playing?</label>
+              <textarea id="rec-input" name="query" maxlength="400" rows="3" placeholder="What do you feel like playing?"></textarea>
+              <div class="prompt-foot">
+                <span class="prompt-count" id="rec-count" aria-hidden="true">0 / 400</span>
+                <button class="btn btn-primary btn-lg" id="rec-submit" type="submit">Find My Game</button>
+              </div>
+            </form>
+            <div class="suggestions reveal reveal-4" id="rec-suggestions" role="group" aria-label="Example requests"></div>
+          </div>
+          <figure class="portal reveal reveal-2">
+            <svg viewBox="0 0 860 760" role="img" aria-label="The QUEST portal: a doorway opening onto a game">
+              <defs>
+                <linearGradient id="pg-door" x1="0.05" y1="0.1" x2="0.95" y2="0.9">
+                  <stop offset="0" stop-color="#FDECF8" />
+                  <stop offset="0.55" stop-color="#8E80F7" />
+                  <stop offset="1" stop-color="#2B5CFF" />
+                </linearGradient>
+                <linearGradient id="pg-tint" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FBE8FA" stop-opacity="0.5" />
+                  <stop offset="0.6" stop-color="#8E80F7" stop-opacity="0.18" />
+                  <stop offset="1" stop-color="#2B5CFF" stop-opacity="0.45" />
+                </linearGradient>
+                <linearGradient id="pg-beam" x1="0" y1="0.3" x2="1" y2="0.9">
+                  <stop offset="0" stop-color="#4A8BFF" />
+                  <stop offset="0.6" stop-color="#8E9BFF" />
+                  <stop offset="1" stop-color="#C9C4FA" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="pg-door-clip"><path d="M153 475V302a137.5 137.5 0 0 1 275 0v170z" /></clipPath>
+              </defs>
+              <path d="M157 475 428 472 860 650 520 735Z" fill="url(#pg-beam)" />
+              <g clip-path="url(#pg-door-clip)">
+                <rect x="153" y="164" width="275" height="311" fill="url(#pg-door)" />
+                <image id="portal-image" x="153" y="164" width="275" height="311" preserveAspectRatio="xMidYMid slice" />
+                <rect x="153" y="164" width="275" height="311" fill="url(#pg-tint)" />
+              </g>
+              <path d="M12 555V290a281.5 281.5 0 0 1 563 0v245l-147-63V302a137.5 137.5 0 0 0-275 0v173z" fill="#14151A" />
+            </svg>
+            <figcaption class="portal-caption" id="portal-caption"></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="rec-panel" id="rec-results" aria-live="polite" hidden></section>
+
+      <section class="section" id="section-featured" aria-labelledby="h-featured">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="h-featured">Featured games</h2>
+              <p>Critically acclaimed games from the last three years.</p>
+            </div>
+          </div>
+          <div data-body></div>
+        </div>
+      </section>
+
+      <section class="section" id="section-trending" aria-labelledby="h-trending">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="h-trending">Trending games</h2>
+              <p>What players have been adding to their collections this year.</p>
+            </div>
+          </div>
+          <div data-body></div>
+        </div>
+      </section>
+
+      <section class="section section--soft" aria-labelledby="h-how">
+        <div class="container">
+          <h2 id="h-how">How QUEST finds your game</h2>
+          <ol class="steps">
+            <li><h3>You describe it</h3><p>Type what you feel like playing in your own words, from "something cozy" to "a hard game with great combat".</p></li>
+            <li><h3>QUEST reads it</h3><p>Gemini turns your request into structured preferences: genre, mood, length and platform. It never makes up games.</p></li>
+            <li><h3>Real games, ranked</h3><p>QUEST searches the RAWG database, scores every real match and shows you why each one fits.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="section-top-rated" aria-labelledby="h-top-rated">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="h-top-rated">Highly rated games</h2>
+              <p>The best-reviewed games, according to critics.</p>
+            </div>
+          </div>
+          <div data-body></div>
+        </div>
+      </section>
+
+      <section class="section" id="section-new" aria-labelledby="h-new">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="h-new">Recently released</h2>
+              <p>New games from the last four months.</p>
+            </div>
+          </div>
+          <div data-body></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" id="site-footer"></footer>
+    <noscript><p style="padding:24px;text-align:center">QUEST needs JavaScript to load games. Please turn it on and reload.</p></noscript>
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>
